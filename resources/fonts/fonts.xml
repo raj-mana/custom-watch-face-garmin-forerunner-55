@@ -1,0 +1,6 @@
+<resources>
+    <font id="timeFont" filename="time.fnt" filter="0123456789:"/>
+    <font id="secFont" filename="sec.fnt" filter="0123456789"/>
+    <font id="pmFont" filename="pm.fnt" filter="APM"/>
+    <font id="smallFont" filename="small.fnt" filter="0123456789ACDEFHIMNORSTUW%-°"/>
+</resources>

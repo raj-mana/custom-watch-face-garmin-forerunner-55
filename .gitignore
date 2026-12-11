@@ -1,0 +1,21 @@
+# Connect IQ build output
+bin/
+gen/
+mir/
+internal-mir/
+*.prg
+*.iq
+*.debug.xml
+
+# IDE / editor state
+.settings/
+.project
+.vscode/
+
+# Developer key - NEVER commit this
+developer_key
+developer_key.der
+*.key
+
+# OS noise
+.DS_Store
