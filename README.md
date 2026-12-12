@@ -1,7 +1,7 @@
 # A G-Shock-inspired watch face for the Garmin Forerunner 55 sports watch
 
 A Connect IQ watch face for the Garmin Forerunner 55, inspired by
-G-Shock. It recreates the look of the classic digital watch: a
+G-Shock, which recreates the look of the classic digital watch: a
 rectangular cut-corner frame inside the round 208×208 display, white
 segment-display digits on black, and a yellow bezel ring.
 
