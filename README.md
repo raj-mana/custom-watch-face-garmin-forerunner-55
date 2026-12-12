@@ -70,7 +70,7 @@ builds as-is. To regenerate them, run `python3 tools/build_all_fonts.py`
 4. Eject the drive and unplug. Select the face on the watch if it does
    not apply automatically.
 
-## Fonts and licences
+## Fonts and licenses
 
 - Digit font: DSEG (DSEG7 Classic Bold) by keshikan, released under
   the SIL Open Font License 1.1: https://github.com/keshikan/DSEG
@@ -79,9 +79,9 @@ builds as-is. To regenerate them, run `python3 tools/build_all_fonts.py`
   for each glyph by hand, and the font was generated from his marked
   sheet for this project.
 
-## Licence
+## License
 
 Released under CC0 1.0 Universal (public domain dedication): anyone
 may copy, modify, distribute and use this work for any purpose,
 without asking permission. Note the DSEG font stays under its own
-licence, the SIL Open Font License 1.1, as credited above.
+license, the SIL Open Font License 1.1, as credited above.
