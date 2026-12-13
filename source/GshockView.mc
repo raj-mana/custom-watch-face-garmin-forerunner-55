@@ -13,7 +13,7 @@ using Toybox.Weather;
 class GshockView extends WatchUi.WatchFace {
 
     // layout constants from the design spec (v6.py)
-    var TIME_X = 34;
+    var TIME_X = 30;
     var TIME_Y = 80;
     var ROW_Y = 57;        // top row (day / date) text top
     var LEFT_X = 36;       // left column x (day, battery)
@@ -24,6 +24,7 @@ class GshockView extends WatchUi.WatchFace {
     var _pmFont;
     var _smallFont;
 
+    var _timeAdv;          // advance of one time digit (fixed-slot offset)
     var _secY;             // y of the seconds text (bottom-aligned with time)
     var _secColX;          // x of the PM/seconds column
     var _secClip;          // [x, y, w, h] clip rect for partial updates
@@ -64,6 +65,8 @@ class GshockView extends WatchUi.WatchFace {
         // seconds bottom-aligned with the time; bottom row 6 px below the time
         _secY = TIME_Y + timeH - secH;
         _botY = TIME_Y + timeH + 8;
+
+        _timeAdv = dc.getTextWidthInPixels("0", _timeFont);
 
         // DSEG digits are fixed-advance, so "00" gives the column width.
         var secW = dc.getTextWidthInPixels("00", _secFont);
@@ -173,7 +176,13 @@ class GshockView extends WatchUi.WatchFace {
         }
         var ampm = (info.hour < 12) ? "AM" : "PM";
         var timeStr = hour.format("%d") + ":" + info.min.format("%02d");
-        dc.drawText(TIME_X, TIME_Y, _timeFont, timeStr, Graphics.TEXT_JUSTIFY_LEFT);
+        // Fixed slots, like the real G-Shock: a single-digit hour leaves
+        // its tens slot blank, so minutes and the seconds column never
+        // shift. Without this, a two-digit hour ("11:31") ran into the
+        // seconds column and the partial-update clip erased its last
+        // digit (Mohammed's catch, 2026-12-12).
+        var timeX = TIME_X + ((hour < 10) ? _timeAdv : 0);
+        dc.drawText(timeX, TIME_Y, _timeFont, timeStr, Graphics.TEXT_JUSTIFY_LEFT);
 
         var secStr = info.sec.format("%02d");
         var pmW = dc.getTextWidthInPixels(ampm, _pmFont);
